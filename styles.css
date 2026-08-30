@@ -3,6 +3,7 @@
   --panel: #111827;
   --primary: #7c3aed;
   --secondary: #22c55e;
+  --accent: #f59e0b;
   --text: #e5e7eb;
   --muted: #cbd5e1;
   --light: #f8fafc;
@@ -14,46 +15,21 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
   font-family: Arial, sans-serif;
   background: linear-gradient(135deg, #0f172a, #1e293b 65%, #111827);
   color: var(--text);
 }
 
-.topbar {
-  background: rgba(15, 23, 42, 0.92);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  padding: 16px 24px;
-}
-
-.nav {
-  max-width: 1000px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-weight: 600;
-  padding: 10px 14px;
-  border-radius: 999px;
-  transition: 0.2s ease;
-}
-
-.nav a:hover,
-.nav a.active {
-  background: rgba(124, 58, 237, 0.18);
-  color: var(--light);
-}
-
 .container {
-  min-height: calc(100vh - 72px);
-  display: grid;
-  place-items: center;
+  width: min(760px, 90vw);
   padding: 32px 20px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 .card {
@@ -61,18 +37,8 @@ body {
   border: 1px solid rgba(255,255,255,0.08);
   padding: 38px 28px;
   border-radius: 18px;
-  max-width: 680px;
   text-align: center;
   box-shadow: 0 16px 40px rgba(0,0,0,0.25);
-}
-
-.eyebrow {
-  margin: 0 0 12px;
-  color: #a78bfa;
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: bold;
 }
 
 h1 {
@@ -80,34 +46,52 @@ h1 {
   font-size: clamp(2rem, 4vw, 3rem);
 }
 
+h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
 p {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   color: var(--muted);
   line-height: 1.7;
 }
 
-.actions {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.top-buttons {
+  margin-bottom: 28px;
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--primary);
   color: white;
   text-decoration: none;
-  padding: 12px 22px;
-  border-radius: 10px;
+  padding: 16px 20px;
+  border-radius: 12px;
   font-weight: 700;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
+  min-height: 72px;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  background: #6d28d9;
 }
 
-.btn.secondary {
-  background: var(--secondary);
+.section-block {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .button-grid {
+    grid-template-columns: 1fr;
+  }
 }
